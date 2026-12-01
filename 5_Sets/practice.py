@@ -696,3 +696,17 @@ def can_finish(num_courses, prerequisites):
 
 print(can_finish(2, [[1, 0]]))
 print(can_finish(2, [[1, 0], [0, 1]]))
+
+# Detect a Cycle in a Linked List
+def has_cycle(head):
+    slow = head
+    fast = head
+
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+        if slow == fast:
+            return True
+
+    return False
