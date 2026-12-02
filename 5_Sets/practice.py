@@ -710,3 +710,24 @@ def has_cycle(head):
             return True
 
     return False
+
+# Two Sum - sorted array
+def twoSum(nums, target):
+    left = 0
+    right = len(nums) - 1
+
+    while left < right:
+        total = nums[left] + nums[right]
+
+        if total == target:
+            return [left, right]
+
+        elif total < target:
+            left += 1
+
+        else:
+            right -= 1
+
+    return []
+
+print(twoSum([2, 7, 11, 15], 9))
