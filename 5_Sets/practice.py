@@ -731,3 +731,24 @@ def twoSum(nums, target):
     return []
 
 print(twoSum([2, 7, 11, 15], 9))
+
+
+# Maximum Subarray
+def maxSubArray(nums):
+    current_sum = nums[0]
+    max_sum = nums[0]
+
+    for i in range(1, len(nums)):
+        current_sum = max(
+            nums[i],
+            current_sum + nums[i]
+        )
+
+        max_sum = max(max_sum, current_sum)
+
+    return max_sum
+
+
+print(maxSubArray(
+    [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+))
