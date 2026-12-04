@@ -752,3 +752,9 @@ def maxSubArray(nums):
 print(maxSubArray(
     [-2, 1, -3, 4, -1, 2, 1, -5, 4]
 ))
+
+
+# Product of Array Except Self
+nums = [1, 2, 3, 4]
+
+Output: [24, 12, 8, 6]
