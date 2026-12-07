@@ -776,3 +776,16 @@ def twoSum(nums, target):
 print(twoSum([2, 7, 11, 15], 9))
 
 
+# Move Zeroes
+def moveZeroes(nums):
+    position = 0
+
+    for i in range(len(nums)):
+        if nums[i] != 0:
+            nums[position], nums[i] = nums[i], nums[position]
+            position += 1
+
+    return nums
+
+
+print(moveZeroes([0, 1, 0, 3, 12]))
