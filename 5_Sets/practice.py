@@ -892,3 +892,24 @@ def maxArea(height):
 
 
 print(maxArea([1, 8, 6, 2, 5, 4, 8, 3, 7]))
+
+
+# Temperture
+def dailyTemperatures(temperatures):
+    result = [0] * len(temperatures)
+    stack = []
+
+    for i in range(len(temperatures)):
+
+        while stack and temperatures[i] > temperatures[stack[-1]]:
+            previous = stack.pop()
+            result[previous] = i - previous
+
+        stack.append(i)
+
+    return result
+
+
+print(dailyTemperatures(
+    [73, 74, 75, 71, 69, 72, 76, 73]
+))
