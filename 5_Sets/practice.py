@@ -913,3 +913,21 @@ def dailyTemperatures(temperatures):
 print(dailyTemperatures(
     [73, 74, 75, 71, 69, 72, 76, 73]
 ))
+
+
+#kth largest element in an array
+import heapq
+
+def findKthLargest(nums, k):
+    min_heap = []
+
+    for num in nums:
+        heapq.heappush(min_heap, num)
+
+        if len(min_heap) > k:
+            heapq.heappop(min_heap)
+
+    return min_heap[0]
+
+
+print(findKthLargest([3, 2, 1, 5, 6, 4], 2))
