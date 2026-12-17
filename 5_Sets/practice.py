@@ -969,3 +969,22 @@ def threeSum(nums):
 
 
 print(threeSum([-1, 0, 1, 2, -1, -4]))
+
+#Subarray Sum Equals K
+def subarraySum(nums, k):
+    count = 0
+    current_sum = 0
+
+    prefix = {0: 1}
+
+    for num in nums:
+        current_sum += num
+
+        if current_sum - k in prefix:
+            count += prefix[current_sum - k]
+
+        prefix[current_sum] = prefix.get(current_sum, 0) + 1
+
+    return count
+
+print(subarraySum([1, 2, 3], 3))
