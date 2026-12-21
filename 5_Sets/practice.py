@@ -1059,3 +1059,37 @@ matrix = [
 ]
 
 print(setZeroes(matrix))
+
+# Find All Anagrams in a String
+from collections import Counter
+
+def findAnagrams(s, p):
+    result = []
+
+    k = len(p)
+
+    if k > len(s):
+        return result
+
+    target = Counter(p)
+    window = Counter(s[:k])
+
+    if window == target:
+        result.append(0)
+
+    for i in range(k, len(s)):
+        window[s[i]] += 1
+
+        left_char = s[i - k]
+        window[left_char] -= 1
+
+        if window[left_char] == 0:
+            del window[left_char]
+
+        if window == target:
+            result.append(i - k + 1)
+
+    return result
+
+
+print(findAnagrams("cbaebabacd", "abc"))
